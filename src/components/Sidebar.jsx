@@ -1,7 +1,8 @@
 import React from 'react';
 import { CATEGORIES, CATEGORY_EMOJIS } from '../data/sampleRecipes';
+import ThemeToggle from './ThemeToggle';
 
-export default function Sidebar({ recipes, favCount, currentPath, onNavigate }) {
+export default function Sidebar({ recipes, favCount, currentPath, onNavigate, theme, onToggleTheme }) {
   // Count recipes per category
   const categoryCounts = {};
   recipes.forEach((r) => {
@@ -59,6 +60,8 @@ export default function Sidebar({ recipes, favCount, currentPath, onNavigate }) 
           </>
         )}
       </nav>
+
+      <ThemeToggle theme={theme} onToggle={onToggleTheme} />
 
       <button
         className="sidebar-add-btn"

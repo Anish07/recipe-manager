@@ -12,8 +12,23 @@ export default function App() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') || 'light';
+    }
+    return 'light';
+  });
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }
 
   useEffect(() => {
     loadRecipes();
@@ -69,6 +84,8 @@ export default function App() {
         favCount={favCount}
         currentPath={location.pathname}
         onNavigate={(path) => navigate(path)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
       <div className="main-content">
         <div className="page-container">
